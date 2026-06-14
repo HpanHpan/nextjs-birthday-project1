@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --theater-black: #050505;
+  --velvet: #4a0812;
+  --velvet-light: #7a1525;
+  --gold: #e8c374;
+  --gold-light: #f5dfa0;
+  --cream: #faf6ee;
+  --crimson: #701420;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-cream antialiased overflow-hidden;
+  }
+}
+
+@layer components {
+  .film-grain {
+    pointer-events: none;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .letterbox-top,
+  .letterbox-bottom {
+    @apply absolute left-0 right-0 bg-black z-30 pointer-events-none;
+    height: clamp(28px, 8vh, 72px);
+  }
+
+  .letterbox-top { top: 0; }
+  .letterbox-bottom { bottom: 0; }
+
+  .vignette {
+    box-shadow: inset 0 0 120px 40px rgba(0, 0, 0, 0.65);
+  }
+
+  .photo-vignette {
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.55) 100%);
+  }
+
+  .theater-curtain {
+    background: linear-gradient(
+      90deg,
+      #2d0509 0%,
+      #5c0f1a 8%,
+      #8b1e2b 18%,
+      #701420 50%,
+      #8b1e2b 82%,
+      #5c0f1a 92%,
+      #2d0509 100%
+    );
+  }
+
+  .curtain-fold {
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 18px,
+      rgba(0, 0, 0, 0.12) 18px,
+      rgba(0, 0, 0, 0.12) 36px
+    );
+  }
+
+  .photobook-page {
+    background: linear-gradient(145deg, #fffef9 0%, #f5efe3 50%, #ebe3d4 100%);
+    box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.08),
+      0 20px 50px rgba(0, 0, 0, 0.35),
+      inset 0 0 60px rgba(112, 20, 32, 0.04);
+  }
+
+  .film-title {
+    text-shadow:
+      0 0 40px rgba(232, 195, 116, 0.35),
+      0 2px 20px rgba(0, 0, 0, 0.8);
+  }
+
+  .spotlight {
+    background: radial-gradient(
+      ellipse 50% 80% at 50% 0%,
+      rgba(232, 195, 116, 0.12) 0%,
+      transparent 70%
+    );
+  }
+
+  .credits-scroll {
+    animation: credits-roll 18s linear forwards;
+  }
+}
+
+@keyframes credits-roll {
+  from { transform: translateY(0); }
+  to { transform: translateY(-55%); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.85; }
+  94% { opacity: 1; }
+  96% { opacity: 0.9; }
+  97% { opacity: 1; }
+}
+
+@keyframes countdown-pop {
+  0% { transform: scale(1.4); opacity: 0; }
+  15% { transform: scale(1); opacity: 1; }
+  85% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.8); opacity: 0; }
+}
